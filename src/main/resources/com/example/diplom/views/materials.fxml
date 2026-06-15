@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<SplitPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.diplom.controller.MaterialsController"
+           dividerPositions="0.65" styleClass="tab-content">
+
+    <VBox spacing="8" minWidth="420">
+        <padding><Insets top="16" right="8" bottom="16" left="16"/></padding>
+        <Label text="Виды вторсырья" styleClass="section-title"/>
+
+        <!-- Toolbar -->
+        <HBox styleClass="action-toolbar" spacing="6" alignment="CENTER_LEFT">
+            <Button text="Новый" onAction="#handleNew" styleClass="btn-primary" fx:id="newBtn"/>
+            <Button text="Редактировать" onAction="#handleEdit" styleClass="btn-secondary" fx:id="editBtn"/>
+            <Button text="Деактивировать" onAction="#handleDeactivate" styleClass="btn-warning" fx:id="deactivateBtn"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Поиск..." prefWidth="180" styleClass="search-field"/>
+            <ComboBox fx:id="filterStatus" prefWidth="140" promptText="Все"/>
+        </HBox>
+
+        <TableView fx:id="table" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colName"     text="Название"     prefWidth="160"/>
+                <TableColumn fx:id="colCategory" text="Категория"    prefWidth="110"/>
+                <TableColumn fx:id="colPrice"    text="Цена"         prefWidth="110"/>
+                <TableColumn fx:id="colStatus"   text="Статус"       prefWidth="90"/>
+                <TableColumn fx:id="colDesc"     text="Описание"     prefWidth="200"/>
+            </columns>
+            <placeholder><Label text="Нет данных для отображения"/></placeholder>
+        </TableView>
+    </VBox>
+
+    <VBox spacing="10" minWidth="260">
+        <padding><Insets top="16" right="16" bottom="16" left="8"/></padding>
+        <Label fx:id="formTitle" text="Новый материал" styleClass="section-title"/>
+        <Label text="Выберите строку для редактирования" styleClass="hint-label"/>
+
+        <Label text="Название *" styleClass="field-label"/>
+        <TextField fx:id="nameField" promptText="Название материала"/>
+        <Label text="Категория" styleClass="field-label"/>
+        <TextField fx:id="categoryField" promptText="Пластик, Бумага, Металл..."/>
+        <Label text="Цена за кг (₽)" styleClass="field-label"/>
+        <TextField fx:id="priceField" promptText="0.00"/>
+        <Label text="Описание" styleClass="field-label"/>
+        <TextArea fx:id="descArea" promptText="Описание" prefRowCount="3"/>
+        <CheckBox fx:id="activeCheck" text="Активен" selected="true"/>
+
+        <HBox spacing="8">
+            <Button text="Сохранить" onAction="#handleSave" styleClass="btn-primary" fx:id="saveBtn"
+                    HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="Отменить" onAction="#handleClear" styleClass="btn-warning"/>
+        </HBox>
+    </VBox>
+</SplitPane>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.diplom.controller.LoginController"
+      styleClass="login-root"
+      alignment="CENTER" spacing="0">
+
+    <!-- Header -->
+    <VBox styleClass="login-header" alignment="CENTER" spacing="6">
+        <Label text="♻" styleClass="login-logo"/>
+        <Label text="ЭкоЦентр" styleClass="login-title"/>
+        <Label text="Приём и переработка вторсырья" styleClass="login-subtitle"/>
+    </VBox>
+
+    <!-- Form card -->
+    <VBox styleClass="login-card" alignment="CENTER" spacing="14">
+        <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+        <Label text="Вход в систему" styleClass="card-title"/>
+
+        <VBox spacing="6">
+            <Label text="Имя пользователя" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="Введите логин" styleClass="text-field-eco"
+                       onAction="#handleEnterKey"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Пароль" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Введите пароль" styleClass="text-field-eco"
+                           onAction="#handleLogin"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" maxWidth="320"/>
+
+        <Button text="Войти" onAction="#handleLogin" styleClass="btn-primary" maxWidth="Infinity"/>
+
+        <VBox alignment="CENTER" spacing="4">
+            <Label text="Тестовые аккаунты:" styleClass="hint-label"/>
+            <Label text="admin / password123 | operator1 / password123" styleClass="hint-label"/>
+            <Label text="driver1 / password123 | client1 / password123" styleClass="hint-label"/>
+        </VBox>
+    </VBox>
+</VBox>

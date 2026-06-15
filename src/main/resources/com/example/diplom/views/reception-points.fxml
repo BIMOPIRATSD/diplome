@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<SplitPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.diplom.controller.ReceptionPointsController"
+           dividerPositions="0.65" styleClass="tab-content">
+
+    <VBox spacing="8" minWidth="440">
+        <padding><Insets top="16" right="8" bottom="16" left="16"/></padding>
+        <Label text="Пункты приёма вторсырья" styleClass="section-title"/>
+
+        <!-- Toolbar -->
+        <HBox styleClass="action-toolbar" spacing="6" alignment="CENTER_LEFT">
+            <Button text="Новый" onAction="#handleNew" styleClass="btn-primary"/>
+            <Button text="Редактировать" onAction="#handleEdit" styleClass="btn-secondary"/>
+            <Button text="Деактивировать" onAction="#handleDeactivate" styleClass="btn-warning"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Поиск..." prefWidth="180" styleClass="search-field"/>
+            <ComboBox fx:id="filterStatus" prefWidth="140" promptText="Все"/>
+        </HBox>
+
+        <TableView fx:id="table" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colName"    text="Название"  prefWidth="160"/>
+                <TableColumn fx:id="colAddress" text="Адрес"     prefWidth="180"/>
+                <TableColumn fx:id="colPhone"   text="Телефон"   prefWidth="120"/>
+                <TableColumn fx:id="colHours"   text="Режим"     prefWidth="130"/>
+                <TableColumn fx:id="colStatus"  text="Статус"    prefWidth="80"/>
+            </columns>
+            <placeholder><Label text="Нет данных для отображения"/></placeholder>
+        </TableView>
+    </VBox>
+
+    <VBox spacing="10" minWidth="260">
+        <padding><Insets top="16" right="16" bottom="16" left="8"/></padding>
+        <Label fx:id="formTitle" text="Новый пункт приёма" styleClass="section-title"/>
+        <Label text="Выберите строку для редактирования" styleClass="hint-label"/>
+
+        <Label text="Название *" styleClass="field-label"/>
+        <TextField fx:id="nameField" promptText="ЭкоЦентр ..."/>
+        <Label text="Адрес *" styleClass="field-label"/>
+        <TextField fx:id="addressField" promptText="ул. Ленина, 1"/>
+        <Label text="Телефон" styleClass="field-label"/>
+        <TextField fx:id="phoneField" promptText="+7-xxx-xxx-xxxx"/>
+        <Label text="Режим работы" styleClass="field-label"/>
+        <TextField fx:id="hoursField" promptText="Пн-Пт 9:00-18:00"/>
+        <CheckBox fx:id="activeCheck" text="Активен" selected="true"/>
+
+        <HBox spacing="8">
+            <Button fx:id="saveBtn" text="Сохранить" onAction="#handleSave" styleClass="btn-primary"
+                    HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="Отменить" onAction="#handleClear" styleClass="btn-warning"/>
+        </HBox>
+    </VBox>
+</SplitPane>

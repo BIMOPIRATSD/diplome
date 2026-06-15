@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.diplom.controller.DashboardController"
+      spacing="20" styleClass="tab-content">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label fx:id="welcomeLabel" styleClass="page-title"/>
+
+    <GridPane hgap="16" vgap="16">
+        <!-- Row 0 -->
+        <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="Пользователей" styleClass="stat-label"/>
+            <Label fx:id="totalUsersLabel" text="—" styleClass="stat-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="Клиентов" styleClass="stat-label"/>
+            <Label fx:id="totalClientsLabel" text="—" styleClass="stat-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+            <Label text="Заявок в ожидании" styleClass="stat-label"/>
+            <Label fx:id="pendingRequestsLabel" text="—" styleClass="stat-value stat-warning"/>
+        </VBox>
+        <VBox styleClass="stat-card" GridPane.columnIndex="3" GridPane.rowIndex="0">
+            <Label text="Активных партий" styleClass="stat-label"/>
+            <Label fx:id="activeBatchesLabel" text="—" styleClass="stat-value"/>
+        </VBox>
+
+        <!-- Row 1 -->
+        <VBox styleClass="stat-card stat-card-green" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <Label text="Актов сегодня" styleClass="stat-label"/>
+            <Label fx:id="receiptsTodayLabel" text="—" styleClass="stat-value-large"/>
+        </VBox>
+        <VBox styleClass="stat-card stat-card-green" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Label text="Выплачено сегодня" styleClass="stat-label"/>
+            <Label fx:id="amountTodayLabel" text="—" styleClass="stat-value-large"/>
+        </VBox>
+        <VBox styleClass="stat-card stat-card-blue" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="1">
+            <Label text="Выплачено за месяц" styleClass="stat-label"/>
+            <Label fx:id="amountMonthLabel" text="—" styleClass="stat-value-large"/>
+        </VBox>
+    </GridPane>
+</VBox>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.diplom.controller.ReceiptsController"
+      spacing="10" styleClass="tab-content">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <Label text="Акты приёма вторсырья" styleClass="section-title"/>
+
+    <!-- Search row -->
+    <HBox styleClass="action-toolbar" spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Поиск по клиенту / пункту / оператору..." prefWidth="280" styleClass="search-field"/>
+        <Button text="Сбросить" onAction="#handleResetFilter" styleClass="btn-secondary"/>
+    </HBox>
+
+    <TableView fx:id="table" prefHeight="200" VBox.vgrow="SOMETIMES">
+        <columns>
+            <TableColumn fx:id="colId"       text="№"           prefWidth="50"/>
+            <TableColumn fx:id="colDate"     text="Дата"        prefWidth="150"/>
+            <TableColumn fx:id="colOperator" text="Оператор"    prefWidth="140"/>
+            <TableColumn fx:id="colClient"   text="Клиент"      prefWidth="140"/>
+            <TableColumn fx:id="colPoint"    text="Пункт"       prefWidth="150"/>
+            <TableColumn fx:id="colAmount"   text="Сумма"       prefWidth="100"/>
+        </columns>
+        <placeholder><Label text="Нет актов приёма"/></placeholder>
+    </TableView>
+
+    <VBox styleClass="panel-box" spacing="8">
+        <Label text="Новый акт приёма" styleClass="sub-title"/>
+        <HBox spacing="10">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Клиент" styleClass="field-label"/>
+                <ComboBox fx:id="clientCombo" prefWidth="200"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Пункт приёма *" styleClass="field-label"/>
+                <ComboBox fx:id="pointCombo" prefWidth="200"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Материал:" styleClass="field-label"/>
+            <ComboBox fx:id="materialCombo" prefWidth="180"/>
+            <Label text="Вес (кг):" styleClass="field-label"/>
+            <TextField fx:id="weightField" prefWidth="90" promptText="0.000"/>
+            <Button text="+ Добавить строку" onAction="#handleAddItem" styleClass="btn-secondary"/>
+            <Button text="Удалить строку" onAction="#handleRemoveItem" styleClass="btn-warning"/>
+        </HBox>
+
+        <TableView fx:id="itemsTable" prefHeight="130">
+            <columns>
+                <TableColumn fx:id="colItemMat"    text="Материал"    prefWidth="180"/>
+                <TableColumn fx:id="colItemWeight" text="Вес, кг"     prefWidth="90"/>
+                <TableColumn fx:id="colItemPrice"  text="Цена ₽/кг"  prefWidth="90"/>
+                <TableColumn fx:id="colItemAmount" text="Сумма ₽"     prefWidth="100"/>
+            </columns>
+            <placeholder><Label text="Добавьте материалы"/></placeholder>
+        </TableView>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Примечания:" styleClass="field-label"/>
+            <TextArea fx:id="notesArea" prefRowCount="2" HBox.hgrow="ALWAYS"/>
+            <VBox spacing="6" alignment="CENTER_RIGHT">
+                <Label fx:id="totalLabel" text="Итого: 0.00 ₽" styleClass="total-label"/>
+                <Button text="Оформить акт" onAction="#handleCreateReceipt" styleClass="btn-primary" prefWidth="160"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</VBox>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.diplom.controller.ClientRequestsController"
+      spacing="10" styleClass="tab-content">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <Label text="Заявки на вывоз вторсырья" styleClass="section-title"/>
+
+    <!-- Search and filter row -->
+    <HBox styleClass="action-toolbar" spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Поиск по клиенту / адресу..." prefWidth="240" styleClass="search-field"/>
+        <Label text="Статус:" styleClass="field-label"/>
+        <ComboBox fx:id="filterStatus" prefWidth="180" promptText="Все статусы"/>
+        <Button text="Сбросить" onAction="#handleResetFilter" styleClass="btn-secondary"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"      text="№"          prefWidth="50"/>
+            <TableColumn fx:id="colClient"  text="Клиент"     prefWidth="140"/>
+            <TableColumn fx:id="colStatus"  text="Статус"     prefWidth="130"/>
+            <TableColumn fx:id="colAddress" text="Адрес вывоза" prefWidth="200"/>
+            <TableColumn fx:id="colDate"    text="Дата"       prefWidth="100"/>
+            <TableColumn fx:id="colDriver"  text="Водитель"   prefWidth="130"/>
+            <TableColumn fx:id="colPoint"   text="Пункт"      prefWidth="140"/>
+        </columns>
+        <placeholder><Label text="Нет заявок"/></placeholder>
+    </TableView>
+
+    <!-- Admin/Operator panel: status management -->
+    <VBox fx:id="adminPanel" styleClass="panel-box" spacing="8">
+        <Label text="Управление заявкой" styleClass="sub-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Водитель:" styleClass="field-label"/>
+            <ComboBox fx:id="driverCombo" prefWidth="200"/>
+            <Button text="Назначить водителя" onAction="#handleAssignDriver" styleClass="btn-primary"/>
+
+            <Label text="Статус:" styleClass="field-label"/>
+            <ComboBox fx:id="statusCombo" prefWidth="160"/>
+            <Button text="Обновить статус" onAction="#handleUpdateStatus" styleClass="btn-secondary"/>
+            <Button text="Отменить заявку" onAction="#handleCancelRequest" styleClass="btn-danger"/>
+        </HBox>
+    </VBox>
+
+    <!-- New request form -->
+    <VBox fx:id="formPanel" styleClass="panel-box" spacing="8">
+        <Label text="Новая заявка" styleClass="sub-title"/>
+        <HBox spacing="10">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Адрес вывоза *" styleClass="field-label"/>
+                <TextField fx:id="addressField" promptText="Введите адрес"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Дата" styleClass="field-label"/>
+                <DatePicker fx:id="datePicker"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Пункт приёма" styleClass="field-label"/>
+                <ComboBox fx:id="pointCombo" prefWidth="200"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Материал:" styleClass="field-label"/>
+            <ComboBox fx:id="materialCombo" prefWidth="180"/>
+            <Label text="Примерный вес (кг):" styleClass="field-label"/>
+            <TextField fx:id="weightField" prefWidth="80" promptText="0.0"/>
+            <Button text="+ Добавить" onAction="#handleAddItem" styleClass="btn-secondary"/>
+            <Button text="Удалить строку" onAction="#handleRemoveItem" styleClass="btn-warning"/>
+        </HBox>
+
+        <TableView fx:id="itemsTable" prefHeight="120">
+            <columns>
+                <TableColumn fx:id="colItemMat"    text="Материал"      prefWidth="200"/>
+                <TableColumn fx:id="colItemWeight" text="Прим. вес, кг" prefWidth="120"/>
+            </columns>
+            <placeholder><Label text="Добавьте материалы"/></placeholder>
+        </TableView>
+
+        <HBox spacing="10">
+            <Label text="Примечания:" styleClass="field-label"/>
+            <TextArea fx:id="notesArea" prefRowCount="2" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <Button text="Создать заявку" onAction="#handleCreateRequest" styleClass="btn-primary" prefWidth="200"/>
+    </VBox>
+</VBox>

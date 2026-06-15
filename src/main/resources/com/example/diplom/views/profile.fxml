@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.diplom.controller.ProfileController"
+      spacing="20" styleClass="tab-content">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <!-- Left: profile info + password change (scrollable) -->
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                minWidth="320" maxWidth="360" style="-fx-background-color: transparent; -fx-background: transparent;">
+    <VBox spacing="14" style="-fx-background-color: transparent;" maxWidth="340">
+        <Label text="Мой профиль" styleClass="section-title"/>
+
+        <!-- Profile info panel -->
+        <VBox styleClass="panel-box" spacing="8">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="Личные данные" styleClass="sub-title" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="editProfileBtn" text="Редактировать" onAction="#handleEditProfile" styleClass="btn-secondary"/>
+            </HBox>
+
+            <Label text="Имя" styleClass="field-label"/>
+            <TextField fx:id="firstNameField" promptText="Имя"/>
+            <Label text="Фамилия" styleClass="field-label"/>
+            <TextField fx:id="lastNameField" promptText="Фамилия"/>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Логин:" styleClass="field-label" prefWidth="80"/>
+                <Label fx:id="usernameLabel" styleClass="info-value"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Роль:" styleClass="field-label" prefWidth="80"/>
+                <Label fx:id="roleLabel" styleClass="info-value"/>
+            </HBox>
+
+            <Label text="Email" styleClass="field-label"/>
+            <TextField fx:id="emailField" promptText="email@example.com"/>
+            <Label text="Телефон" styleClass="field-label"/>
+            <TextField fx:id="phoneField" promptText="+7-xxx-xxx-xxxx"/>
+
+            <!-- Shown only in edit mode -->
+            <HBox fx:id="editActionsBox" spacing="8" managed="false" visible="false">
+                <Button text="Сохранить" onAction="#handleSaveProfile" styleClass="btn-primary"
+                        HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="Отменить" onAction="#handleCancelEdit" styleClass="btn-warning"/>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="eco-points-panel" spacing="4" alignment="CENTER">
+            <Label text="Мои эко-баллы" styleClass="eco-points-title"/>
+            <Label fx:id="ecoPointsLabel" text="0" styleClass="eco-points-big"/>
+            <Label text="1 балл = 10 ₽ сдано вторсырья" styleClass="hint-label"/>
+        </VBox>
+
+        <VBox styleClass="panel-box" spacing="8">
+            <Label text="Изменить пароль" styleClass="sub-title"/>
+            <Label text="Текущий пароль" styleClass="field-label"/>
+            <PasswordField fx:id="oldPassField" promptText="Текущий пароль"/>
+            <Label text="Новый пароль" styleClass="field-label"/>
+            <PasswordField fx:id="newPassField" promptText="Новый пароль (мин. 6 символов)"/>
+            <Label text="Подтверждение" styleClass="field-label"/>
+            <PasswordField fx:id="confirmPassField" promptText="Повторите новый пароль"/>
+            <Button text="Сменить пароль" onAction="#handleChangePassword" styleClass="btn-primary" maxWidth="Infinity"/>
+        </VBox>
+    </VBox>
+    </ScrollPane>
+
+    <!-- Right: transaction history -->
+    <VBox spacing="8" HBox.hgrow="ALWAYS">
+        <Label text="История транзакций" styleClass="section-title"/>
+        <TableView fx:id="txTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colTxDate"   text="Дата и время"  prefWidth="160"/>
+                <TableColumn fx:id="colTxDesc"   text="Описание"      prefWidth="280"/>
+                <TableColumn fx:id="colTxAmount" text="Сумма"         prefWidth="100"/>
+                <TableColumn fx:id="colTxPoints" text="Эко-баллы"     prefWidth="90"/>
+            </columns>
+            <placeholder><Label text="Нет транзакций"/></placeholder>
+        </TableView>
+    </VBox>
+</HBox>

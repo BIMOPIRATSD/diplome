@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.diplom.controller.RecyclingBatchesController"
+      spacing="10" styleClass="tab-content">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <Label text="Партии на переработку" styleClass="section-title"/>
+
+    <!-- Search and filter row -->
+    <HBox styleClass="action-toolbar" spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Поиск по материалу / переработчику / пункту..." prefWidth="280" styleClass="search-field"/>
+        <Label text="Статус:" styleClass="field-label"/>
+        <ComboBox fx:id="filterStatus" prefWidth="200" promptText="Все статусы"/>
+        <Button text="Сбросить" onAction="#handleResetFilter" styleClass="btn-secondary"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"       text="№"             prefWidth="50"/>
+            <TableColumn fx:id="colMaterial" text="Материал"      prefWidth="150"/>
+            <TableColumn fx:id="colPoint"    text="Пункт"         prefWidth="150"/>
+            <TableColumn fx:id="colWeight"   text="Вес"           prefWidth="100"/>
+            <TableColumn fx:id="colRecycler" text="Переработчик"  prefWidth="160"/>
+            <TableColumn fx:id="colStatus"   text="Статус"        prefWidth="130"/>
+            <TableColumn fx:id="colDate"     text="Дата отправки" prefWidth="110"/>
+        </columns>
+        <placeholder><Label text="Нет партий для отображения"/></placeholder>
+    </TableView>
+
+    <HBox spacing="8">
+        <Button text="Продвинуть статус" onAction="#handleAdvanceStatus" styleClass="btn-primary"/>
+        <Button text="Удалить партию" onAction="#handleDelete" styleClass="btn-danger"/>
+    </HBox>
+
+    <VBox styleClass="panel-box" spacing="8">
+        <Label text="Новая партия" styleClass="sub-title"/>
+        <HBox spacing="10">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Материал *" styleClass="field-label"/>
+                <ComboBox fx:id="materialCombo" prefWidth="200"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Пункт приёма *" styleClass="field-label"/>
+                <ComboBox fx:id="pointCombo" prefWidth="200"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Вес (кг) *" styleClass="field-label"/>
+                <TextField fx:id="weightField" prefWidth="100" promptText="0.000"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="10">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Переработчик *" styleClass="field-label"/>
+                <TextField fx:id="recyclerField" promptText="Название организации"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Номер договора" styleClass="field-label"/>
+                <TextField fx:id="contractField" promptText="Договор №..."/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Дата отправки" styleClass="field-label"/>
+                <DatePicker fx:id="sentDatePicker"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Примечания:" styleClass="field-label"/>
+            <TextArea fx:id="notesArea" prefRowCount="2" HBox.hgrow="ALWAYS"/>
+            <Button text="Создать партию" onAction="#handleCreate" styleClass="btn-primary" prefWidth="160"/>
+        </HBox>
+    </VBox>
+</VBox>

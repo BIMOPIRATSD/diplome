@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.diplom.controller.ReportsController"
+      spacing="16" styleClass="tab-content">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <HBox alignment="CENTER_LEFT">
+        <Label text="Отчёты и аналитика" styleClass="section-title" HBox.hgrow="ALWAYS"/>
+        <Button text="Экспорт всех отчётов в PDF" onAction="#handleExportPdf" styleClass="btn-primary"/>
+    </HBox>
+
+    <!-- Material stats -->
+    <VBox styleClass="panel-box" spacing="8">
+        <Label text="Принято вторсырья по видам" styleClass="sub-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="За период:" styleClass="field-label"/>
+            <Label text="с" styleClass="field-label"/>
+            <DatePicker fx:id="fromDate"/>
+            <Label text="по" styleClass="field-label"/>
+            <DatePicker fx:id="toDate"/>
+            <Button text="Сформировать" onAction="#loadMaterialStats" styleClass="btn-primary"/>
+        </HBox>
+        <TableView fx:id="materialTable" prefHeight="200">
+            <columns>
+                <TableColumn fx:id="colMatName"   text="Материал"      prefWidth="250"/>
+                <TableColumn fx:id="colMatWeight" text="Общий вес, кг" prefWidth="160"/>
+            </columns>
+            <placeholder><Label text="Нажмите «Сформировать» для загрузки данных"/></placeholder>
+        </TableView>
+    </VBox>
+
+    <!-- Monthly revenue -->
+    <VBox styleClass="panel-box" spacing="8">
+        <Label text="Выплаты по месяцам" styleClass="sub-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Год:" styleClass="field-label"/>
+            <Spinner fx:id="yearSpinner" prefWidth="100"/>
+            <Button text="Сформировать" onAction="#loadRevenue" styleClass="btn-primary"/>
+        </HBox>
+        <TableView fx:id="revenueTable" prefHeight="200">
+            <columns>
+                <TableColumn fx:id="colRevMonth"  text="Месяц"   prefWidth="120"/>
+                <TableColumn fx:id="colRevAmount" text="Сумма ₽" prefWidth="160"/>
+            </columns>
+            <placeholder><Label text="Нажмите «Сформировать» для загрузки данных"/></placeholder>
+        </TableView>
+    </VBox>
+</VBox>

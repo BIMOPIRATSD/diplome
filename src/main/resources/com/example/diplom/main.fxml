@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.diplom.controller.MainController"
+            styleClass="main-root">
+
+    <!-- Top bar -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+            <Label text="♻ ЭкоЦентр" styleClass="top-logo"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Label fx:id="ecoPointsLabel" styleClass="eco-points-badge"/>
+            <Label fx:id="userInfoLabel" styleClass="user-info-label"/>
+            <Button text="Выйти" onAction="#handleLogout" styleClass="btn-logout"/>
+        </HBox>
+    </top>
+
+    <!-- Tab pane -->
+    <center>
+        <TabPane fx:id="tabPane" styleClass="main-tabs" tabClosingPolicy="UNAVAILABLE"
+                 BorderPane.alignment="CENTER"/>
+    </center>
+</BorderPane>
